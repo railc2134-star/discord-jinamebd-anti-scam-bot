@@ -16,16 +16,12 @@ class Brain(nn.Module):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.agent = nn.Linear(768, 64)
-        self.dropout = nn.Dropout(0.2) # This stops the "memorization" (overfitting)
+        self.dropout = nn.Dropout(0.2) 
         self.boss = nn.Linear(64, 1)
         
     def forward(self, x):
-        # 1. Use ReLU here - it's the professional way to fix the 43% 
         hidden = torch.nn.functional.leaky_relu(self.agent(x), negative_slope=0.01)        
-        # 2. Add dropout during training
         hidden = self.dropout(hidden)
-        
-        # 3. Final Sigmoid for the percentage
         y = torch.sigmoid(self.boss(hidden))
         return y
 brain_on=Brain()
